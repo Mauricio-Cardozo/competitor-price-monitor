@@ -1,0 +1,30 @@
+[
+  {
+    "id": 301,
+    "name": "Ceramic Mug",
+    "sku": "MUG-1",
+    "permalink": "https://shop.example.com/product/ceramic-mug/",
+    "is_in_stock": true,
+    "prices": {
+      "price": "1999",
+      "regular_price": "2499",
+      "sale_price": "1999",
+      "currency_code": "USD",
+      "currency_minor_unit": 2
+    }
+  },
+  {
+    "id": 302,
+    "name": "Tote Bag",
+    "sku": "",
+    "permalink": "https://shop.example.com/product/tote-bag/",
+    "is_in_stock": false,
+    "prices": {
+      "price": "1500",
+      "regular_price": "1500",
+      "sale_price": "",
+      "currency_code": "USD",
+      "currency_minor_unit": 2
+    }
+  }
+]

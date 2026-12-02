@@ -1,0 +1,25 @@
+{
+  "products": [
+    {
+      "id": 1001,
+      "title": "Wool Runner",
+      "handle": "wool-runner",
+      "vendor": "Acme Shoes",
+      "product_type": "Shoes",
+      "variants": [
+        {"id": 2001, "product_id": 1001, "title": "8", "sku": "WR-8", "price": "98.00", "compare_at_price": "120.00", "available": true},
+        {"id": 2002, "product_id": 1001, "title": "9", "sku": "WR-9", "price": "98.00", "compare_at_price": null, "available": false}
+      ]
+    },
+    {
+      "id": 1002,
+      "title": "Gift Card",
+      "handle": "gift-card",
+      "vendor": "Acme Shoes",
+      "product_type": "Gift Cards",
+      "variants": [
+        {"id": 2003, "product_id": 1002, "title": "Default Title", "sku": "", "price": "25.00", "compare_at_price": null, "available": true}
+      ]
+    }
+  ]
+}
