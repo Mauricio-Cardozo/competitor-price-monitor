@@ -1,4 +1,4 @@
-![tests](https://github.com/mauricio-cardozo/scraper-product-prices/actions/workflows/tests.yml/badge.svg)
+![tests](https://github.com/mauricio-cardozo/competitor-price-monitor/actions/workflows/tests.yml/badge.svg)
 
 # Competitor Price Monitor — Shopify & WooCommerce
 

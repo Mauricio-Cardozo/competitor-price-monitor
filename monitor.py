@@ -9,7 +9,7 @@ from urllib.robotparser import RobotFileParser
 
 import requests
 
-USER_AGENT = "CompetitorPriceMonitor/1.0 (+github.com/mauricio-cardozo/scraper-product-prices)"
+USER_AGENT = "CompetitorPriceMonitor/1.0 (+github.com/mauricio-cardozo/competitor-price-monitor)"
 ROBOTS_AGENT = "CompetitorPriceMonitor"
 TIMEOUT = 20
 MAX_RETRIES = 3
