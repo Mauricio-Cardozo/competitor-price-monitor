@@ -1,0 +1,6 @@
+# One store URL per line. Lines starting with # are ignored.
+# Use with: python monitor.py --stores stores.txt
+# Only Shopify and WooCommerce stores with a public catalog are supported.
+
+https://www.allbirds.com
+https://colourpop.com
