@@ -20,16 +20,11 @@ python monitor.py https://www.allbirds.com --limit 50
 python track.py output/prices_*.csv
 ```
 
+![Demo: snapshot a store, then detect price changes](screenshots/demo.gif)
+
 Run the second command again after the next snapshot and you get a report like this:
 
-```
-Store                  Product                                       Old        New     Change        %
-------------------------------------------------------------------------------------------------------
-allbirds.com           Women's Recycled Tee - Logo - Natural       52.00      22.00     -30.00   -57.7%
-allbirds.com           Women's Recycled Tee - Logo - Heathere      22.00      19.80      -2.20   -10.0%
-
-2 price drops, 0 increases, 0 new products
-```
+![Terminal output](screenshots/terminal-output.png)
 
 ## How it works
 
