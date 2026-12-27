@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Competitor Price Monitor: collect public prices from Shopify and WooCommerce stores."""
 
-import argparse, csv, sys, time
+import argparse, csv, html, sys, time
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
@@ -17,6 +17,7 @@ MAX_RETRIES = 3
 COLUMNS = [
     "store", "platform", "product_id", "variant_id", "sku", "name", "price",
     "compare_at_price", "currency", "in_stock", "url", "scraped_at",
+    "full_catalog",
 ]
 
 
@@ -77,7 +78,7 @@ def parse_shopify(data: dict, store: str, base_url: str | None = None, scraped_a
                 "product_id": product.get("id", ""),
                 "variant_id": variant.get("id", ""),
                 "sku": variant.get("sku") or "",
-                "name": name,
+                "name": html.unescape(name),
                 "price": _to_float(variant.get("price")),
                 "compare_at_price": compare_at if compare_at is not None else "",
                 "currency": "",
@@ -110,7 +111,7 @@ def parse_woocommerce(data: list, store: str, base_url: str | None = None, scrap
             "product_id": product.get("id", ""),
             "variant_id": "",
             "sku": product.get("sku") or "",
-            "name": product.get("name", ""),
+            "name": html.unescape(product.get("name", "")),
             "price": price,
             "compare_at_price": regular if regular is not None and regular != price else "",
             "currency": prices.get("currency_code", ""),
@@ -196,8 +197,9 @@ def detect_platform(base_url: str, client) -> str:
     return "unsupported"
 
 
-def _paginate(base_url: str, client, path: str, per_page_max: int, limit: int, key=None) -> list:
-    items, page = [], 1
+def _paginate(base_url: str, client, path: str, per_page_max: int, limit: int, key=None) -> tuple[list, bool]:
+    """(items, whether the whole catalog was read)."""
+    items, page, full = [], 1, False
     per_page = min(per_page_max, limit)
     while len(items) < limit:
         param = "limit" if key else "per_page"
@@ -207,17 +209,19 @@ def _paginate(base_url: str, client, path: str, per_page_max: int, limit: int, k
             print(f"Warning: page {page} of {base_url} failed, keeping what was collected", file=sys.stderr)
             break
         if not batch:
+            full = True
             break
         items.extend(batch)
         page += 1
-    return items[:limit]
+    return items[:limit], full
 
 
-def fetch_shopify(base_url: str, client, limit: int) -> dict:
-    return {"products": _paginate(base_url, client, "/products.json", 250, limit, key="products")}
+def fetch_shopify(base_url: str, client, limit: int) -> tuple[dict, bool]:
+    products, full = _paginate(base_url, client, "/products.json", 250, limit, key="products")
+    return {"products": products}, full
 
 
-def fetch_woocommerce(base_url: str, client, limit: int) -> list:
+def fetch_woocommerce(base_url: str, client, limit: int) -> tuple[list, bool]:
     return _paginate(base_url, client, "/wp-json/wc/store/v1/products", 100, limit)
 
 
@@ -225,11 +229,14 @@ def scrape_store(url: str, client, limit: int) -> tuple[str, list[dict]]:
     base = normalize_base(url)
     store = store_domain(base)
     platform = detect_platform(base, client)
-    if platform == "shopify":
-        return platform, parse_shopify(fetch_shopify(base, client, limit), store, base)
-    if platform == "woocommerce":
-        return platform, parse_woocommerce(fetch_woocommerce(base, client, limit), store, base)
-    return platform, []
+    if platform == "unsupported":
+        return platform, []
+    fetch, parse = {
+        "shopify": (fetch_shopify, parse_shopify),
+        "woocommerce": (fetch_woocommerce, parse_woocommerce),
+    }[platform]
+    data, full = fetch(base, client, limit)
+    return platform, [{**row, "full_catalog": full} for row in parse(data, store, base)]
 
 
 def summarize(store: str, platform: str, rows: list[dict]) -> str:
@@ -274,6 +281,9 @@ def main(argv=None):
             print(f"Warning: {label} is not a public Shopify or WooCommerce catalog, skipping", file=sys.stderr)
             continue
         print(summarize(label, platform, rows))
+        if rows and not rows[0]["full_catalog"]:
+            print(f"Warning: {label} was not read to the end, so products that disappear can't be reported. "
+                  "Try a higher --limit", file=sys.stderr)
         all_rows.extend(rows)
 
     if not all_rows:
