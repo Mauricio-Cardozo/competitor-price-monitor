@@ -1,5 +1,23 @@
 # Changelog
 
+## [3.0.0] - 2026-12-27
+
+### Added
+- Web demo: compare two snapshots in the browser, with a made-up sample store.
+- Products no longer listed are reported when the whole catalog was read (new `full_catalog` column).
+- `track.py` accepts several files in any order, and `--output` saves the report as CSV.
+
+### Changed
+- **BREAKING:** products are identified by variant or product id before SKU, and the history uses the new `prices_v3` table. The first run builds a new baseline.
+- Variants of one product with the same change share one line.
+- Screenshots and examples use a made-up store.
+
+### Fixed
+- Variants that share a SKU no longer show price changes that didn't happen.
+- `python track.py output/prices_*.csv` failed with more than one file.
+- Names from WooCommerce no longer contain HTML codes such as `&#8217;`.
+- Prices with three decimals are no longer read as thousands.
+
 ## [2.0.0] - 2026-12-02
 
 ### Added
