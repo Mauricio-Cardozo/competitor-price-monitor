@@ -4,9 +4,13 @@
 
 **Know the moment a competitor changes prices.**
 
-If you run an online store, checking 200 competitor products by hand every week is impossible. This tool pulls the public catalog of any Shopify or WooCommerce store into a clean CSV, then compares each snapshot with the previous one and tells you exactly what moved: price drops, increases and new products.
+If you run an online store, checking 200 competitor products by hand every week is impossible. This tool pulls the public catalog of any Shopify or WooCommerce store into a clean CSV, then compares each snapshot with the previous one and tells you exactly what moved: price drops, increases, new products and products no longer listed.
 
 No login, no browser, no API keys.
+
+**[Try the comparison in your browser](https://mauricio-cardozo.github.io/competitor-price-monitor/)** with a sample store or your own CSVs.
+
+![Price changes found between two snapshots](screenshots/price-changes.png)
 
 ## Quick start
 
@@ -14,15 +18,13 @@ No login, no browser, no API keys.
 pip install -r requirements.txt
 
 # 1. Take a snapshot of a store (or several)
-python monitor.py https://www.allbirds.com --limit 50
+python monitor.py https://store.example
 
-# 2. Compare it with the previous snapshot
+# 2. Compare the newest snapshot with the one before
 python track.py output/prices_*.csv
 ```
 
-![Demo: snapshot a store, then detect price changes](screenshots/demo.gif)
-
-Run the second command again after the next snapshot and you get a report like this:
+No store at hand? The repo includes two snapshots of a made-up one: `python track.py sample_data/*.csv`
 
 ![Terminal output](screenshots/terminal-output.png)
 
@@ -37,8 +39,8 @@ store URLs → monitor.py → output/prices_<timestamp>.csv → track.py → pri
 1. **`monitor.py`** detects the platform and reads the store's public catalog endpoints:
    - Shopify: `/products.json`
    - WooCommerce: `/wp-json/wc/store/v1/products`
-2. It writes one CSV with the same columns for both platforms (one row per variant on Shopify): `store, platform, product_id, variant_id, sku, name, price, compare_at_price, currency, in_stock, url, scraped_at`.
-3. **`track.py`** compares the CSV with the history stored in `output/price_history.db` and prints what changed.
+2. It writes one CSV with the same columns for both platforms (one row per variant on Shopify): `store, platform, product_id, variant_id, sku, name, price, compare_at_price, currency, in_stock, url, scraped_at, full_catalog`.
+3. **`track.py`** compares the CSV with the history stored in `output/price_history.db` and prints what changed. Sizes or colors of one product with the same change share one line.
 
 ### monitor.py
 
@@ -57,13 +59,15 @@ python monitor.py --stores stores.txt --limit 200 --output output/prices.csv --d
 ### track.py
 
 ```bash
-python track.py output/prices_20261201_093000.csv
-python track.py output/prices_20261208_093000.csv --alert-threshold 10   # only changes of 10% or more
+python track.py output/prices_*.csv                            # any number of files, in any order
+python track.py output/latest.csv --alert-threshold 10         # only price changes of 10% or more
+python track.py output/latest.csv --output output/report.csv   # also save the report
 ```
 
-- Products are identified by `(store, sku)`; if there is no SKU, by `(store, variant id or product id)`; otherwise by `(store, name)`.
-- Prices are compared as numbers, so `1500` and `1500.0` are not a change, and an empty price never breaks the run.
-- The first run reports every product as new and builds the baseline.
+- Products are identified by store and variant or product id. The SKU is used only if there is no id, because stores sometimes repeat them.
+- A product is reported as gone only if the snapshot read the whole catalog. If it stopped at `--limit` or a page failed, you get a warning instead.
+- An empty price never counts as a change, and a product listed twice with different prices is skipped and named.
+- The first run reports every product as new and builds the baseline. Running the same file again gives the same report.
 - Run it on a schedule to get a weekly report, e.g. with cron:
 
   ```
@@ -98,4 +102,4 @@ MIT — see [LICENSE](LICENSE).
 
 ---
 
-**Tech stack:** Python · requests · SQLite
+**Tech stack:** Python · requests · SQLite · Pyodide (demo)

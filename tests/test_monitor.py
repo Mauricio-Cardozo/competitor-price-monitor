@@ -46,7 +46,7 @@ def client():
 def test_parse_shopify_one_row_per_variant():
     rows = monitor.parse_shopify(load("shopify_products.json"), "acme.com", scraped_at="t")
     assert len(rows) == 3
-    assert set(rows[0]) == set(monitor.COLUMNS)
+    assert set(rows[0]) == set(monitor.COLUMNS) - {"full_catalog"}
 
 
 def test_parse_shopify_names_prices_and_urls():
@@ -168,7 +168,8 @@ class StubClient:
 def test_fetch_shopify_paginates_until_empty():
     product = lambda i: {"id": i, "variants": []}
     stub = StubClient([{"products": [product(1), product(2)]}, {"products": [product(3)]}])
-    data = monitor.fetch_shopify("https://s.com", stub, limit=200)
+    data, full = monitor.fetch_shopify("https://s.com", stub, limit=200)
+    assert full
     assert [p["id"] for p in data["products"]] == [1, 2, 3]
     assert "limit=200&page=1" in stub.urls[0]
 
@@ -176,5 +177,28 @@ def test_fetch_shopify_paginates_until_empty():
 def test_fetch_shopify_respects_limit():
     product = lambda i: {"id": i, "variants": []}
     stub = StubClient([{"products": [product(i) for i in range(5)]}, {"products": [product(i) for i in range(5, 10)]}])
-    assert len(monitor.fetch_shopify("https://s.com", stub, limit=3)["products"]) == 3
+    data, full = monitor.fetch_shopify("https://s.com", stub, limit=3)
+    assert len(data["products"]) == 3 and not full
     assert len(stub.urls) == 1
+
+
+def test_failed_page_is_not_a_full_catalog(capsys):
+    stub = StubClient([{"products": [{"id": 1, "variants": []}]}, None])
+    data, full = monitor.fetch_shopify("https://s.com", stub, limit=200)
+    assert len(data["products"]) == 1 and not full
+    assert "page 2" in capsys.readouterr().err
+
+
+def test_scrape_store_marks_full_catalog(monkeypatch, client):
+    pages = {"page=1": FakeResponse(200, load("woo_products.json")), "page=2": FakeResponse(200, []),
+             "per_page=1": FakeResponse(200, [])}
+    monkeypatch.setattr(requests.Session, "get", fake_get(pages))
+    platform, rows = monitor.scrape_store("https://s.com", client, limit=50)
+    assert platform == "woocommerce"
+    assert [r["full_catalog"] for r in rows] == [True, True]
+
+
+def test_html_entities_in_names_are_decoded():
+    woo = monitor.parse_woocommerce([{"id": 1, "name": "Father&#8217;s Day &#038; more"}], "s")
+    shopify = monitor.parse_shopify({"products": [{"title": "Salt &amp; Pepper", "variants": [{}]}]}, "s")
+    assert (woo[0]["name"], shopify[0]["name"]) == ("Father’s Day & more", "Salt & Pepper")

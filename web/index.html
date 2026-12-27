@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>See what a competitor changed | Competitor Price Monitor</title>
+<meta name="description" content="Compare two snapshots of a Shopify or WooCommerce store and see every price drop, increase, new product and product no longer listed.">
+<meta property="og:title" content="See what a competitor changed">
+<meta property="og:description" content="Price drops, increases, new products and products no longer listed, from two snapshots of a store.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='4' fill='%237a2e6e'/><path d='M3 5l3.5 3.5L9 6l4 5M13 7.5V11H9.5' stroke='%23fff' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <a class="brand" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="currentColor"/><path d="M5 7.5l5 5 3.5-3.5 5.5 7M19 11.5V16h-4.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Price Monitor</a>
+  <a href="https://github.com/Mauricio-Cardozo/competitor-price-monitor">View the code</a>
+</nav>
+<main>
+  <header>
+    <h1>See what a competitor changed</h1>
+    <p>The tool saves a store’s public catalog as a CSV. Compare two of those snapshots to find every price that moved, what’s new and what’s gone.</p>
+  </header>
+
+  <section id="result" aria-label="Result">
+    <p id="status" role="status">Loading the sample.</p>
+    <ul id="notes"></ul>
+    <div class="actions">
+      <label class="filter">Show
+        <select id="threshold">
+          <option value="0">every change</option>
+          <option value="5">prices that moved 5% or more</option>
+          <option value="10">prices that moved 10% or more</option>
+          <option value="20">prices that moved 20% or more</option>
+        </select>
+      </label>
+      <a id="download" class="button" download="price_changes.csv" hidden>Download report</a>
+    </div>
+    <section id="sheet" class="sheet" aria-labelledby="sheet-title">
+      <div class="bar"><h2 id="sheet-title">What changed</h2><span id="source"></span></div>
+      <div class="scroll" tabindex="0" role="region" aria-label="Changes">
+        <table id="changes">
+          <thead><tr><th scope="col">Product</th><th scope="col" class="price">Before</th><th scope="col" class="price">Now</th><th scope="col">Change</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </section>
+
+  <section class="own" aria-labelledby="own-title">
+    <h2 id="own-title">Compare your own snapshots</h2>
+    <div class="slots">
+      <div class="slot">
+        <h3>Earlier</h3>
+        <label class="button" for="before">Choose CSV</label>
+        <input id="before" type="file" accept=".csv" aria-label="Earlier snapshot">
+        <p id="before-name">or drop it here</p>
+      </div>
+      <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="slot">
+        <h3>Later</h3>
+        <label class="button" for="after">Choose CSV</label>
+        <input id="after" type="file" accept=".csv" aria-label="Later snapshot">
+        <p id="after-name">or drop it here</p>
+      </div>
+    </div>
+    <p id="next" role="status">Any CSV with name and price columns works. Your files stay in this page.</p>
+    <p class="samples">To try it, download the sample store’s <a href="samples/last_week.csv" download>last week</a> and <a href="samples/this_week.csv" download>this week</a>.</p>
+  </section>
+
+  <section class="about" aria-labelledby="about-title">
+    <h2 id="about-title">What this tool does</h2>
+    <div class="columns">
+      <div>
+        <h3>Start to finish</h3>
+        <ol>
+          <li>Reads the public catalog of any Shopify or WooCommerce store that allows it: names, prices and stock.</li>
+          <li>Saves it as a CSV and keeps a price history.</li>
+          <li>Compares each snapshot with the one before and reports what moved, with sizes that changed together on one line.</li>
+          <li>Can run on a schedule and show only changes above the percentage you choose.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>What to know first</h3>
+        <ul>
+          <li>This page only compares. Reading a store is done by the full tool, on your computer or a server.</li>
+          <li>It follows each store’s robots.txt, waits between requests and doesn’t get around blocks or logins.</li>
+          <li>A product counts as gone only if the whole catalog was read.</li>
+          <li>Other platforms, such as Amazon, need their own reader.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>How it’s built</h3>
+        <ul>
+          <li><b>Python and requests</b> read the store’s public catalog.</li>
+          <li><b>SQLite</b> keeps the price history in one file.</li>
+          <li><b>Pyodide</b> runs the same comparison in your browser, so there’s no server.</li>
+          <li><b>pytest</b> checks every rule each time the code changes.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>Want to follow your own competitors? <a href="https://github.com/Mauricio-Cardozo">Contact Mauricio Cardozo</a></p>
+  <p>This is a demo of an open-source Python tool. Northtrail, the sample store, is made up.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
