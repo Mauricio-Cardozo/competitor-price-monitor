@@ -113,13 +113,13 @@ def snapshot(rows: list[dict]) -> Snapshot:
         url = (row.get("url") or "").strip()
         item = Item(store, key, (row.get("product_id") or "").strip() or key, name, price, url)
         first = snap.items.setdefault((store, key), item)
-        if first is not item and first.price != price:
+        if first.price != price:
             repeated.setdefault((store, key), name)
         snap.taken_at[store] = max(snap.taken_at.get(store, ""), (row.get("scraped_at") or "").strip())
         full = (row.get("full_catalog") or "").strip().lower() == "true"
         snap.full[store] = snap.full.get(store, True) and full
     for key in repeated:
-        del snap.items[key]  # two prices for one product: comparing either would be a guess
+        snap.items[key].price = None  # two prices for one product: comparing either would be a guess
     if repeated:
         names = ", ".join(list(repeated.values())[:3]) + ("…" if len(repeated) > 3 else "")
         snap.warnings.append(f"Not compared, because the file has them twice with different prices: {names}")

@@ -104,6 +104,7 @@ def test_repeated_product_with_two_prices_is_skipped_and_named():
     rows = [{"store": "a.com", "sku": "S", "name": "Mug", "price": p} for p in ("14", "10")]
     report = compare(rows, rows)
     assert report.lines == [] and "Mug" in report.warnings[0]
+    assert compare(rows, rows[:1]).lines == []  # known, so not reported as new
 
 
 def test_sizes_with_the_same_change_are_one_line():
