@@ -1,0 +1,216 @@
+{
+ "stores": [
+  "northtrail.example"
+ ],
+ "compared": 12,
+ "swapped": false,
+ "warnings": [],
+ "views": {
+  "0": {
+   "lines": [
+    {
+     "store": "northtrail.example",
+     "change": "drop",
+     "product": "Ridgeline Trail Runner",
+     "variants": 7,
+     "before": 98.0,
+     "now": 79.0,
+     "difference": -19.0,
+     "percent": -19.4,
+     "url": "https://northtrail.example/products/ridgeline-trail-runner"
+    },
+    {
+     "store": "northtrail.example",
+     "change": "drop",
+     "product": "Summit 45L Backpack",
+     "variants": 1,
+     "before": 189.0,
+     "now": 169.0,
+     "difference": -20.0,
+     "percent": -10.6,
+     "url": "https://northtrail.example/products/summit-45l-backpack"
+    },
+    {
+     "store": "northtrail.example",
+     "change": "increase",
+     "product": "Cascade Rain Shell",
+     "variants": 4,
+     "before": 140.0,
+     "now": 154.0,
+     "difference": 14.0,
+     "percent": 10.0,
+     "url": "https://northtrail.example/products/cascade-rain-shell"
+    },
+    {
+     "store": "northtrail.example",
+     "change": "drop",
+     "product": "Merino Base Layer - XL",
+     "variants": 1,
+     "before": 68.0,
+     "now": 62.0,
+     "difference": -6.0,
+     "percent": -8.8,
+     "url": "https://northtrail.example/products/merino-base-layer"
+    },
+    {
+     "store": "northtrail.example",
+     "change": "increase",
+     "product": "Trekking Poles, pair",
+     "variants": 1,
+     "before": 75.0,
+     "now": 79.0,
+     "difference": 4.0,
+     "percent": 5.3,
+     "url": "https://northtrail.example/products/trekking-poles-pair"
+    },
+    {
+     "store": "northtrail.example",
+     "change": "drop",
+     "product": "Wool Camp Socks",
+     "variants": 2,
+     "before": 22.0,
+     "now": 21.0,
+     "difference": -1.0,
+     "percent": -4.5,
+     "url": "https://northtrail.example/products/wool-camp-socks"
+    },
+    {
+     "store": "northtrail.example",
+     "change": "new",
+     "product": "Down Camp Blanket",
+     "variants": 1,
+     "before": null,
+     "now": 99.0,
+     "difference": null,
+     "percent": null,
+     "url": "https://northtrail.example/products/down-camp-blanket"
+    },
+    {
+     "store": "northtrail.example",
+     "change": "new",
+     "product": "Fleece Beanie",
+     "variants": 2,
+     "before": null,
+     "now": 28.0,
+     "difference": null,
+     "percent": null,
+     "url": "https://northtrail.example/products/fleece-beanie"
+    },
+    {
+     "store": "northtrail.example",
+     "change": "gone",
+     "product": "Packable Down Vest",
+     "variants": 3,
+     "before": 120.0,
+     "now": null,
+     "difference": null,
+     "percent": null,
+     "url": "https://northtrail.example/products/packable-down-vest"
+    }
+   ],
+   "csv": "store,change,product,variants,before,now,difference,percent,url\nnorthtrail.example,drop,Ridgeline Trail Runner,7,98.0,79.0,-19.0,-19.4,https://northtrail.example/products/ridgeline-trail-runner\nnorthtrail.example,drop,Summit 45L Backpack,1,189.0,169.0,-20.0,-10.6,https://northtrail.example/products/summit-45l-backpack\nnorthtrail.example,increase,Cascade Rain Shell,4,140.0,154.0,14.0,10.0,https://northtrail.example/products/cascade-rain-shell\nnorthtrail.example,drop,Merino Base Layer - XL,1,68.0,62.0,-6.0,-8.8,https://northtrail.example/products/merino-base-layer\nnorthtrail.example,increase,\"Trekking Poles, pair\",1,75.0,79.0,4.0,5.3,https://northtrail.example/products/trekking-poles-pair\nnorthtrail.example,drop,Wool Camp Socks,2,22.0,21.0,-1.0,-4.5,https://northtrail.example/products/wool-camp-socks\nnorthtrail.example,new,Down Camp Blanket,1,,99.0,,,https://northtrail.example/products/down-camp-blanket\nnorthtrail.example,new,Fleece Beanie,2,,28.0,,,https://northtrail.example/products/fleece-beanie\nnorthtrail.example,gone,Packable Down Vest,3,120.0,,,,https://northtrail.example/products/packable-down-vest\n"
+  },
+  "5": {
+   "lines": [
+    {
+     "store": "northtrail.example",
+     "change": "drop",
+     "product": "Ridgeline Trail Runner",
+     "variants": 7,
+     "before": 98.0,
+     "now": 79.0,
+     "difference": -19.0,
+     "percent": -19.4,
+     "url": "https://northtrail.example/products/ridgeline-trail-runner"
+    },
+    {
+     "store": "northtrail.example",
+     "change": "drop",
+     "product": "Summit 45L Backpack",
+     "variants": 1,
+     "before": 189.0,
+     "now": 169.0,
+     "difference": -20.0,
+     "percent": -10.6,
+     "url": "https://northtrail.example/products/summit-45l-backpack"
+    },
+    {
+     "store": "northtrail.example",
+     "change": "increase",
+     "product": "Cascade Rain Shell",
+     "variants": 4,
+     "before": 140.0,
+     "now": 154.0,
+     "difference": 14.0,
+     "percent": 10.0,
+     "url": "https://northtrail.example/products/cascade-rain-shell"
+    },
+    {
+     "store": "northtrail.example",
+     "change": "drop",
+     "product": "Merino Base Layer - XL",
+     "variants": 1,
+     "before": 68.0,
+     "now": 62.0,
+     "difference": -6.0,
+     "percent": -8.8,
+     "url": "https://northtrail.example/products/merino-base-layer"
+    },
+    {
+     "store": "northtrail.example",
+     "change": "increase",
+     "product": "Trekking Poles, pair",
+     "variants": 1,
+     "before": 75.0,
+     "now": 79.0,
+     "difference": 4.0,
+     "percent": 5.3,
+     "url": "https://northtrail.example/products/trekking-poles-pair"
+    }
+   ],
+   "csv": "store,change,product,variants,before,now,difference,percent,url\nnorthtrail.example,drop,Ridgeline Trail Runner,7,98.0,79.0,-19.0,-19.4,https://northtrail.example/products/ridgeline-trail-runner\nnorthtrail.example,drop,Summit 45L Backpack,1,189.0,169.0,-20.0,-10.6,https://northtrail.example/products/summit-45l-backpack\nnorthtrail.example,increase,Cascade Rain Shell,4,140.0,154.0,14.0,10.0,https://northtrail.example/products/cascade-rain-shell\nnorthtrail.example,drop,Merino Base Layer - XL,1,68.0,62.0,-6.0,-8.8,https://northtrail.example/products/merino-base-layer\nnorthtrail.example,increase,\"Trekking Poles, pair\",1,75.0,79.0,4.0,5.3,https://northtrail.example/products/trekking-poles-pair\n"
+  },
+  "10": {
+   "lines": [
+    {
+     "store": "northtrail.example",
+     "change": "drop",
+     "product": "Ridgeline Trail Runner",
+     "variants": 7,
+     "before": 98.0,
+     "now": 79.0,
+     "difference": -19.0,
+     "percent": -19.4,
+     "url": "https://northtrail.example/products/ridgeline-trail-runner"
+    },
+    {
+     "store": "northtrail.example",
+     "change": "drop",
+     "product": "Summit 45L Backpack",
+     "variants": 1,
+     "before": 189.0,
+     "now": 169.0,
+     "difference": -20.0,
+     "percent": -10.6,
+     "url": "https://northtrail.example/products/summit-45l-backpack"
+    },
+    {
+     "store": "northtrail.example",
+     "change": "increase",
+     "product": "Cascade Rain Shell",
+     "variants": 4,
+     "before": 140.0,
+     "now": 154.0,
+     "difference": 14.0,
+     "percent": 10.0,
+     "url": "https://northtrail.example/products/cascade-rain-shell"
+    }
+   ],
+   "csv": "store,change,product,variants,before,now,difference,percent,url\nnorthtrail.example,drop,Ridgeline Trail Runner,7,98.0,79.0,-19.0,-19.4,https://northtrail.example/products/ridgeline-trail-runner\nnorthtrail.example,drop,Summit 45L Backpack,1,189.0,169.0,-20.0,-10.6,https://northtrail.example/products/summit-45l-backpack\nnorthtrail.example,increase,Cascade Rain Shell,4,140.0,154.0,14.0,10.0,https://northtrail.example/products/cascade-rain-shell\n"
+  },
+  "20": {
+   "lines": [],
+   "csv": "store,change,product,variants,before,now,difference,percent,url\n"
+  }
+ }
+}

@@ -1,0 +1,34 @@
+store,platform,product_id,variant_id,sku,name,price,compare_at_price,currency,in_stock,url,scraped_at,full_catalog
+northtrail.example,shopify,7001,700100,RTR-6,Ridgeline Trail Runner - 6,98.0,,,True,https://northtrail.example/products/ridgeline-trail-runner,2026-12-14T09:00:00+00:00,True
+northtrail.example,shopify,7001,700101,RTR-7,Ridgeline Trail Runner - 7,98.0,,,True,https://northtrail.example/products/ridgeline-trail-runner,2026-12-14T09:00:00+00:00,True
+northtrail.example,shopify,7001,700102,RTR-8,Ridgeline Trail Runner - 8,98.0,,,True,https://northtrail.example/products/ridgeline-trail-runner,2026-12-14T09:00:00+00:00,True
+northtrail.example,shopify,7001,700103,RTR-9,Ridgeline Trail Runner - 9,98.0,,,True,https://northtrail.example/products/ridgeline-trail-runner,2026-12-14T09:00:00+00:00,True
+northtrail.example,shopify,7001,700104,RTR-10,Ridgeline Trail Runner - 10,98.0,,,True,https://northtrail.example/products/ridgeline-trail-runner,2026-12-14T09:00:00+00:00,True
+northtrail.example,shopify,7001,700105,RTR-11,Ridgeline Trail Runner - 11,98.0,,,True,https://northtrail.example/products/ridgeline-trail-runner,2026-12-14T09:00:00+00:00,True
+northtrail.example,shopify,7001,700106,RTR-12,Ridgeline Trail Runner - 12,98.0,,,True,https://northtrail.example/products/ridgeline-trail-runner,2026-12-14T09:00:00+00:00,True
+northtrail.example,shopify,7002,700200,AHB-7,Alder Hiking Boot - 7,165.0,,,True,https://northtrail.example/products/alder-hiking-boot,2026-12-14T09:00:00+00:00,True
+northtrail.example,shopify,7002,700201,AHB-8,Alder Hiking Boot - 8,165.0,,,True,https://northtrail.example/products/alder-hiking-boot,2026-12-14T09:00:00+00:00,True
+northtrail.example,shopify,7002,700202,AHB-9,Alder Hiking Boot - 9,165.0,,,True,https://northtrail.example/products/alder-hiking-boot,2026-12-14T09:00:00+00:00,True
+northtrail.example,shopify,7002,700203,AHB-10,Alder Hiking Boot - 10,165.0,,,True,https://northtrail.example/products/alder-hiking-boot,2026-12-14T09:00:00+00:00,True
+northtrail.example,shopify,7002,700204,AHB-11,Alder Hiking Boot - 11,165.0,,,True,https://northtrail.example/products/alder-hiking-boot,2026-12-14T09:00:00+00:00,True
+northtrail.example,shopify,7002,700205,AHB-12,Alder Hiking Boot - 12,165.0,,,True,https://northtrail.example/products/alder-hiking-boot,2026-12-14T09:00:00+00:00,True
+northtrail.example,shopify,7003,700300,CRS-S,Cascade Rain Shell - S,140.0,,,True,https://northtrail.example/products/cascade-rain-shell,2026-12-14T09:00:00+00:00,True
+northtrail.example,shopify,7003,700301,CRS-M,Cascade Rain Shell - M,140.0,,,True,https://northtrail.example/products/cascade-rain-shell,2026-12-14T09:00:00+00:00,True
+northtrail.example,shopify,7003,700302,CRS-L,Cascade Rain Shell - L,140.0,,,True,https://northtrail.example/products/cascade-rain-shell,2026-12-14T09:00:00+00:00,True
+northtrail.example,shopify,7003,700303,CRS-XL,Cascade Rain Shell - XL,140.0,,,True,https://northtrail.example/products/cascade-rain-shell,2026-12-14T09:00:00+00:00,True
+northtrail.example,shopify,7004,700400,MBL-S,Merino Base Layer - S,68.0,,,True,https://northtrail.example/products/merino-base-layer,2026-12-14T09:00:00+00:00,True
+northtrail.example,shopify,7004,700401,MBL-M,Merino Base Layer - M,68.0,,,True,https://northtrail.example/products/merino-base-layer,2026-12-14T09:00:00+00:00,True
+northtrail.example,shopify,7004,700402,MBL-L,Merino Base Layer - L,68.0,,,True,https://northtrail.example/products/merino-base-layer,2026-12-14T09:00:00+00:00,True
+northtrail.example,shopify,7004,700403,MBL-XL,Merino Base Layer - XL,68.0,,,True,https://northtrail.example/products/merino-base-layer,2026-12-14T09:00:00+00:00,True
+northtrail.example,shopify,7005,700500,S45,Summit 45L Backpack,189.0,,,True,https://northtrail.example/products/summit-45l-backpack,2026-12-14T09:00:00+00:00,True
+northtrail.example,shopify,7006,700600,IB32-Black,Insulated Bottle 32 oz - Black,34.0,,,True,https://northtrail.example/products/insulated-bottle-32-oz,2026-12-14T09:00:00+00:00,True
+northtrail.example,shopify,7006,700601,IB32-Sand,Insulated Bottle 32 oz - Sand,34.0,,,True,https://northtrail.example/products/insulated-bottle-32-oz,2026-12-14T09:00:00+00:00,True
+northtrail.example,shopify,7006,700602,IB32-Moss,Insulated Bottle 32 oz - Moss,34.0,,,True,https://northtrail.example/products/insulated-bottle-32-oz,2026-12-14T09:00:00+00:00,True
+northtrail.example,shopify,7007,700700,PDV-S,Packable Down Vest - S,120.0,,,True,https://northtrail.example/products/packable-down-vest,2026-12-14T09:00:00+00:00,True
+northtrail.example,shopify,7007,700701,PDV-M,Packable Down Vest - M,120.0,,,True,https://northtrail.example/products/packable-down-vest,2026-12-14T09:00:00+00:00,True
+northtrail.example,shopify,7007,700702,PDV-L,Packable Down Vest - L,120.0,,,True,https://northtrail.example/products/packable-down-vest,2026-12-14T09:00:00+00:00,True
+northtrail.example,shopify,7008,700800,TPP,"Trekking Poles, pair",75.0,,,True,https://northtrail.example/products/trekking-poles-pair,2026-12-14T09:00:00+00:00,True
+northtrail.example,shopify,7009,700900,WCS-S/M,Wool Camp Socks - S/M,22.0,,,True,https://northtrail.example/products/wool-camp-socks,2026-12-14T09:00:00+00:00,True
+northtrail.example,shopify,7009,700901,WCS-L/XL,Wool Camp Socks - L/XL,22.0,,,True,https://northtrail.example/products/wool-camp-socks,2026-12-14T09:00:00+00:00,True
+northtrail.example,shopify,7010,701000,TPT,Two-Person Tent,329.0,,,True,https://northtrail.example/products/two-person-tent,2026-12-14T09:00:00+00:00,True
+northtrail.example,shopify,7011,701100,HL4,Headlamp 400,45.0,,,True,https://northtrail.example/products/headlamp-400,2026-12-14T09:00:00+00:00,True
